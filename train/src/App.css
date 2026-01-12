@@ -1,0 +1,544 @@
+.app {
+  min-height: 100vh;
+  width: 100vw;
+  height: 100vh;
+  background: 
+    url('/assets/bg.png') center center / 100% auto no-repeat,
+    linear-gradient(to bottom, #87CEEB 0%, #B0E0E6 100%);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+}
+
+/* Moon/sun and stars removed - using village.jpg background */
+
+.game-container {
+  text-align: center;
+  width: 100%;
+  max-width: 1200px;
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.title {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  color: #2C3E50;
+  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8), 0 0 10px rgba(255, 255, 255, 0.5);
+  margin-bottom: 1vh;
+  margin-top: -50vh;
+  font-weight: bold;
+  font-family: 'Fredoka', sans-serif;
+}
+
+.instructions {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  color: #2C3E50;
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8);
+  margin-bottom: 3vh;
+  font-family: 'Fredoka', sans-serif;
+}
+
+.hint {
+  font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+  color: #2C3E50;
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8);
+  margin-top: 3vh;
+  font-weight: 500;
+  font-family: 'Fredoka', sans-serif;
+}
+
+/* Camera Preview - Bottom Right Corner (Compartment Style) */
+.camera-preview {
+  position: fixed;
+  bottom: 3vh;
+  right: 1.5vw;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.camera-compartment {
+  position: relative;
+  width: clamp(100px, 10vw, 140px);
+  height: clamp(130px, 13vw, 180px);
+  border-radius: 20px;
+  border: clamp(2px, 0.3vw, 4px) solid #1E3A5F;
+  background: #9B59B6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.camera-compartment-top-cap {
+  width: 85%;
+  height: 12%;
+  border-radius: 11px;
+  background: #8E44AD;
+  margin-top: -1%;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.camera-compartment-card {
+  width: 85%;
+  height: 67%;
+  background: #F5F5F5;
+  border-radius: 12px;
+  border: clamp(2px, 0.25vw, 3px) solid #1E3A5F;
+  margin-top: 14%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.camera-icon {
+  position: relative;
+  width: 50%;
+  height: 42%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.camera-lens {
+  width: 83%;
+  height: 80%;
+  border: clamp(2px, 0.25vw, 3px) solid #1E3A5F;
+  border-radius: 8px;
+  background: #E0E0E0;
+  position: relative;
+}
+
+.camera-lens::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  height: 60%;
+  border: clamp(1px, 0.15vw, 2px) solid #1E3A5F;
+  border-radius: 4px;
+  background: #87CEEB;
+}
+
+.camera-lens::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 36%;
+  height: 35%;
+  border: clamp(1px, 0.15vw, 2px) solid #1E3A5F;
+  border-radius: 50%;
+  background: #2C3E50;
+}
+
+.camera-flash {
+  position: absolute;
+  top: 10%;
+  right: -15%;
+  width: 20%;
+  height: 20%;
+  border: clamp(1px, 0.15vw, 2px) solid #1E3A5F;
+  border-radius: 2px;
+  background: #FFD93D;
+}
+
+.camera-label {
+  font-size: clamp(10px, 1vw, 14px);
+  font-weight: bold;
+  color: #1E3A5F;
+  margin-top: 4%;
+  font-family: 'Fredoka', sans-serif;
+}
+
+.camera-live-indicator {
+  position: absolute;
+  top: 4%;
+  left: 4%;
+  display: flex;
+  align-items: center;
+  gap: 3%;
+}
+
+.live-dot {
+  width: clamp(6px, 0.6vw, 8px);
+  height: clamp(6px, 0.6vw, 8px);
+  border-radius: 50%;
+  background: #FF6B6B;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.live-text {
+  font-size: clamp(8px, 0.8vw, 10px);
+  font-weight: bold;
+  color: #FF6B6B;
+  font-family: 'Fredoka', sans-serif;
+}
+
+.camera-compartment-wheel {
+  position: absolute;
+  bottom: -12%;
+  width: 26%;
+  height: 20%;
+  background: #87CEEB;
+  border: clamp(2px, 0.3vw, 4px) solid #1E3A5F;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.camera-compartment-wheel::before {
+  content: '';
+  width: 56%;
+  height: 56%;
+  background: white;
+  border: clamp(2px, 0.25vw, 3px) solid #1E3A5F;
+  border-radius: 50%;
+}
+
+.camera-compartment-wheel::after {
+  content: '';
+  position: absolute;
+  width: 33%;
+  height: 33%;
+  background: #87CEEB;
+  border-radius: 50%;
+}
+
+.camera-compartment-wheel.wheel-left {
+  left: 11%;
+}
+
+.camera-compartment-wheel.wheel-right {
+  right: 11%;
+}
+
+/* Confetti effect on correct answer */
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.confetti {
+  position: absolute;
+  top: -20px;
+  opacity: 1;
+}
+
+.confetti::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #FFD700;
+  border-radius: 50%;
+}
+
+/* Vary sizes */
+.confetti:nth-child(3n) { width: 10px; height: 10px; }
+.confetti:nth-child(3n+1) { width: 14px; height: 14px; }
+.confetti:nth-child(3n+2) { width: 8px; height: 8px; }
+.confetti:nth-child(5n) { width: 12px; height: 12px; }
+.confetti:nth-child(7n) { width: 16px; height: 16px; }
+
+/* Create different colored confetti pieces */
+.confetti:nth-child(3n)::before { background: #FF6B9D; }
+.confetti:nth-child(3n+1)::before { background: #4ECDC4; }
+.confetti:nth-child(3n+2)::before { background: #FFD700; }
+.confetti:nth-child(5n)::before { background: #FF8C42; }
+.confetti:nth-child(5n+1)::before { background: #8B5CF6; }
+.confetti:nth-child(7n)::before { background: #6BCF7F; }
+
+/* Make some confetti square */
+.confetti:nth-child(2n)::before { border-radius: 0; }
+
+/* Animate each confetti piece falling */
+@keyframes confetti-fall-1 {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) translateX(50px) rotate(720deg); opacity: 0; }
+}
+@keyframes confetti-fall-2 {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) translateX(-80px) rotate(-720deg); opacity: 0; }
+}
+@keyframes confetti-fall-3 {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) translateX(60px) rotate(720deg); opacity: 0; }
+}
+@keyframes confetti-fall-4 {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) translateX(-40px) rotate(-720deg); opacity: 0; }
+}
+@keyframes confetti-fall-5 {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) translateX(90px) rotate(720deg); opacity: 0; }
+}
+
+/* Generate unique animations for each confetti piece */
+.confetti {
+  animation: confetti-fall-1 3s linear forwards;
+}
+
+/* Assign different animations and positions to each confetti piece */
+.confetti-0 { left: 5%; animation: confetti-fall-1 3s linear 0s forwards; }
+.confetti-1 { left: 10%; animation: confetti-fall-2 3.2s linear 0.1s forwards; }
+.confetti-2 { left: 15%; animation: confetti-fall-3 2.8s linear 0.2s forwards; }
+.confetti-3 { left: 20%; animation: confetti-fall-4 3.1s linear 0.15s forwards; }
+.confetti-4 { left: 25%; animation: confetti-fall-5 2.9s linear 0.05s forwards; }
+.confetti-5 { left: 30%; animation: confetti-fall-1 3.3s linear 0.25s forwards; }
+.confetti-6 { left: 35%; animation: confetti-fall-2 2.7s linear 0.1s forwards; }
+.confetti-7 { left: 40%; animation: confetti-fall-3 3s linear 0.2s forwards; }
+.confetti-8 { left: 45%; animation: confetti-fall-4 2.8s linear 0.05s forwards; }
+.confetti-9 { left: 50%; animation: confetti-fall-5 3.2s linear 0.15s forwards; }
+.confetti-10 { left: 55%; animation: confetti-fall-1 2.9s linear 0.1s forwards; }
+.confetti-11 { left: 60%; animation: confetti-fall-2 3.1s linear 0.25s forwards; }
+.confetti-12 { left: 65%; animation: confetti-fall-3 2.8s linear 0.05s forwards; }
+.confetti-13 { left: 70%; animation: confetti-fall-4 3.3s linear 0.2s forwards; }
+.confetti-14 { left: 75%; animation: confetti-fall-5 2.7s linear 0.15s forwards; }
+.confetti-15 { left: 80%; animation: confetti-fall-1 3s linear 0.1s forwards; }
+.confetti-16 { left: 85%; animation: confetti-fall-2 2.9s linear 0.25s forwards; }
+.confetti-17 { left: 90%; animation: confetti-fall-3 3.2s linear 0.05s forwards; }
+.confetti-18 { left: 95%; animation: confetti-fall-4 2.8s linear 0.2s forwards; }
+.confetti-19 { left: 8%; animation: confetti-fall-5 3.1s linear 0.1s forwards; }
+.confetti-20 { left: 12%; animation: confetti-fall-1 2.7s linear 0.15s forwards; }
+.confetti-21 { left: 18%; animation: confetti-fall-2 3.3s linear 0.25s forwards; }
+.confetti-22 { left: 22%; animation: confetti-fall-3 2.9s linear 0.05s forwards; }
+.confetti-23 { left: 28%; animation: confetti-fall-4 3s linear 0.2s forwards; }
+.confetti-24 { left: 32%; animation: confetti-fall-5 2.8s linear 0.1s forwards; }
+.confetti-25 { left: 38%; animation: confetti-fall-1 3.2s linear 0.15s forwards; }
+.confetti-26 { left: 42%; animation: confetti-fall-2 2.7s linear 0.25s forwards; }
+.confetti-27 { left: 48%; animation: confetti-fall-3 3.1s linear 0.05s forwards; }
+.confetti-28 { left: 52%; animation: confetti-fall-4 2.9s linear 0.2s forwards; }
+.confetti-29 { left: 58%; animation: confetti-fall-5 3s linear 0.1s forwards; }
+.confetti-30 { left: 62%; animation: confetti-fall-1 2.8s linear 0.15s forwards; }
+.confetti-31 { left: 68%; animation: confetti-fall-2 3.3s linear 0.25s forwards; }
+.confetti-32 { left: 72%; animation: confetti-fall-3 2.7s linear 0.05s forwards; }
+.confetti-33 { left: 78%; animation: confetti-fall-4 3.2s linear 0.2s forwards; }
+.confetti-34 { left: 82%; animation: confetti-fall-5 2.9s linear 0.1s forwards; }
+.confetti-35 { left: 88%; animation: confetti-fall-1 3s linear 0.15s forwards; }
+.confetti-36 { left: 92%; animation: confetti-fall-2 2.8s linear 0.25s forwards; }
+.confetti-37 { left: 3%; animation: confetti-fall-3 3.3s linear 0.05s forwards; }
+.confetti-38 { left: 7%; animation: confetti-fall-4 2.7s linear 0.2s forwards; }
+.confetti-39 { left: 13%; animation: confetti-fall-5 3.1s linear 0.1s forwards; }
+.confetti-40 { left: 17%; animation: confetti-fall-1 2.9s linear 0.15s forwards; }
+.confetti-41 { left: 23%; animation: confetti-fall-2 3s linear 0.25s forwards; }
+.confetti-42 { left: 27%; animation: confetti-fall-3 2.8s linear 0.05s forwards; }
+.confetti-43 { left: 33%; animation: confetti-fall-4 3.2s linear 0.2s forwards; }
+.confetti-44 { left: 37%; animation: confetti-fall-5 2.7s linear 0.1s forwards; }
+.confetti-45 { left: 43%; animation: confetti-fall-1 3.1s linear 0.15s forwards; }
+.confetti-46 { left: 47%; animation: confetti-fall-2 2.9s linear 0.25s forwards; }
+.confetti-47 { left: 53%; animation: confetti-fall-3 3s linear 0.05s forwards; }
+.confetti-48 { left: 57%; animation: confetti-fall-4 2.8s linear 0.2s forwards; }
+.confetti-49 { left: 63%; animation: confetti-fall-5 3.3s linear 0.1s forwards; }
+.confetti-50 { left: 67%; animation: confetti-fall-1 2.7s linear 0.15s forwards; }
+.confetti-51 { left: 73%; animation: confetti-fall-2 3.2s linear 0.25s forwards; }
+.confetti-52 { left: 77%; animation: confetti-fall-3 2.9s linear 0.05s forwards; }
+.confetti-53 { left: 83%; animation: confetti-fall-4 3s linear 0.2s forwards; }
+.confetti-54 { left: 87%; animation: confetti-fall-5 2.8s linear 0.1s forwards; }
+.confetti-55 { left: 93%; animation: confetti-fall-1 3.3s linear 0.15s forwards; }
+.confetti-56 { left: 97%; animation: confetti-fall-2 2.7s linear 0.25s forwards; }
+.confetti-57 { left: 1%; animation: confetti-fall-3 3.1s linear 0.05s forwards; }
+.confetti-58 { left: 6%; animation: confetti-fall-4 2.9s linear 0.2s forwards; }
+.confetti-59 { left: 11%; animation: confetti-fall-5 3s linear 0.1s forwards; }
+
+/* Hint Button */
+.hint-button {
+  position: fixed;
+  top: 1.5vh;
+  right: 1.5vw;
+  z-index: 100;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.hint-button-svg {
+  width: clamp(60px, 7vw, 90px);
+  height: clamp(60px, 7vw, 90px);
+  display: block;
+}
+
+.hint-button:hover {
+  transform: scale(1.1);
+}
+
+.hint-button:active {
+  transform: scale(0.95);
+}
+
+/* Sign Buttons */
+.sign-button {
+  position: fixed;
+  top: 1.5vh;
+  right: 1.5vw;
+  z-index: 100;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.sign-button-a {
+  top: calc(1.5vh + clamp(60px, 7vw, 90px) + 1.5vh); /* hint button top + hint button height + min gap */
+}
+
+.sign-button-b {
+  top: calc(1.5vh + clamp(60px, 7vw, 90px) + 1.5vh + clamp(60px, 7vw, 90px) + 1.5vh); /* hint + gap + button A + min gap */
+}
+
+.sign-button-asl {
+  top: calc(1.5vh + clamp(60px, 7vw, 90px) + 1.5vh + clamp(60px, 7vw, 90px) + 1.5vh + clamp(60px, 7vw, 90px) + 1.5vh); /* hint + gap + A + gap + B + min gap */
+}
+
+.sign-button-svg {
+  width: clamp(60px, 7vw, 90px);
+  height: clamp(60px, 7vw, 90px);
+  display: block;
+}
+
+.sign-button:hover {
+  transform: scale(1.1);
+}
+
+.sign-button:active {
+  transform: scale(0.95);
+}
+
+/* Hint Popup */
+.hint-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+}
+
+.hint-popup-content {
+  background: white;
+  padding: clamp(20px, 3vw, 30px);
+  border-radius: 20px;
+  border: clamp(2px, 0.3vw, 4px) solid #1E3A5F;
+  max-width: 90%;
+  width: clamp(300px, 30vw, 400px);
+  text-align: center;
+  position: relative;
+  font-family: 'Fredoka', sans-serif;
+}
+
+.hint-popup-content h3 {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  color: #2C3E50;
+  margin-bottom: 1.5vh;
+  font-family: 'Fredoka', sans-serif;
+}
+
+.hint-popup-content p {
+  font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+  color: #3D4F5C;
+  font-family: 'Fredoka', sans-serif;
+}
+
+.hint-close {
+  position: absolute;
+  top: 1vh;
+  right: 1vw;
+  background: #FF6B6B;
+  border: none;
+  border-radius: 50%;
+  width: clamp(25px, 2.5vw, 30px);
+  height: clamp(25px, 2.5vw, 30px);
+  font-size: clamp(18px, 2vw, 24px);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fredoka', sans-serif;
+  line-height: 1;
+}
+
+.hint-close:hover {
+  background: #FF5252;
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: clamp(1.2rem, 5vw, 2rem);
+    margin-top: -45vh;
+  }
+  
+  .instructions {
+    font-size: clamp(0.9rem, 3vw, 1.2rem);
+  }
+  
+  .hint {
+    font-size: clamp(0.8rem, 2.5vw, 1rem);
+  }
+  
+  .hint-button {
+    top: 1vh;
+    right: 1vw;
+  }
+  
+  .hint-button-svg {
+    width: clamp(60px, 12vw, 80px);
+    height: clamp(60px, 12vw, 80px);
+  }
+  
+  .sign-button-svg {
+    width: clamp(60px, 12vw, 80px);
+    height: clamp(60px, 12vw, 80px);
+  }
+  
+  .sign-button-a {
+    top: calc(1vh + clamp(60px, 12vw, 80px) + 1.5vh); /* hint button top + hint button height + min gap */
+  }
+  
+  .sign-button-b {
+    top: calc(1vh + clamp(60px, 12vw, 80px) + 1.5vh + clamp(60px, 12vw, 80px) + 1.5vh); /* hint + gap + button A + min gap */
+  }
+  
+  .sign-button-asl {
+    top: calc(1vh + clamp(60px, 12vw, 80px) + 1.5vh + clamp(60px, 12vw, 80px) + 1.5vh + clamp(60px, 12vw, 80px) + 1.5vh); /* hint + gap + A + gap + B + min gap */
+  }
+}
+

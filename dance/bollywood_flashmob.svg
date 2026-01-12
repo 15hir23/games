@@ -1,0 +1,674 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="stageFloorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#FF6B6B;stop-opacity:0.5" />
+    </linearGradient>
+    <linearGradient id="ledGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF6B9D" />
+      <stop offset="50%" style="stop-color:#C44569" />
+      <stop offset="100%" style="stop-color:#FF6B9D" />
+    </linearGradient>
+    <linearGradient id="ledGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4ECDC4" />
+      <stop offset="50%" style="stop-color:#44A08D" />
+      <stop offset="100%" style="stop-color:#4ECDC4" />
+    </linearGradient>
+    <linearGradient id="ledGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD93D" />
+      <stop offset="50%" style="stop-color:#F6C23E" />
+      <stop offset="100%" style="stop-color:#FFD93D" />
+    </linearGradient>
+    <linearGradient id="ledGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6C5CE7" />
+      <stop offset="50%" style="stop-color:#A29BFE" />
+      <stop offset="100%" style="stop-color:#6C5CE7" />
+    </linearGradient>
+    <radialGradient id="spotlight1" cx="50%" cy="0%" r="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:0.6" />
+      <stop offset="100%" style="stop-color:#FFFFFF;stop-opacity:0" />
+    </radialGradient>
+    <radialGradient id="spotlight2" cx="50%" cy="0%" r="100%">
+      <stop offset="0%" style="stop-color:#E056FD;stop-opacity:0.5" />
+      <stop offset="100%" style="stop-color:#E056FD;stop-opacity:0" />
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .dancer-part {
+      transform-origin: center;
+      transition: transform 0.3s ease;
+    }
+    .arm-upper {
+      transform-origin: top center;
+    }
+    .arm-forearm {
+      transform-origin: top center;
+    }
+    .head {
+      transform-origin: center bottom;
+    }
+    .torso {
+      transform-origin: center top;
+    }
+    .button {
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .button:hover {
+      transform: scale(1.1);
+    }
+    .button:active {
+      transform: scale(0.95);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    .idle-animation {
+      animation: bounce 1.5s ease-in-out infinite;
+    }
+  </style>
+
+  <!-- Background -->
+  <g id="background">
+    <rect width="1200" height="800" fill="#F5E6D3"/>
+    <!-- Musical notes decoration -->
+    <text x="100" y="80" font-size="40" fill="#D4A574" opacity="0.3">♪</text>
+    <text x="1100" y="100" font-size="35" fill="#D4A574" opacity="0.3">♫</text>
+    <text x="200" y="50" font-size="30" fill="#D4A574" opacity="0.3">♪</text>
+    <!-- Bells decoration -->
+    <circle cx="150" cy="40" r="15" fill="#FFD700" opacity="0.4"/>
+    <circle cx="1050" cy="35" r="12" fill="#FFD700" opacity="0.4"/>
+    <circle cx="180" cy="45" r="10" fill="#FFD700" opacity="0.4"/>
+  </g>
+
+  <!-- Title -->
+  <g id="title">
+    <text x="600" y="50" font-family="Arial Black, sans-serif" font-size="36" fill="#6C5CE7" text-anchor="middle" font-weight="bold">THE BOLLYWOOD FLASHMOB</text>
+    <text x="600" y="75" font-family="Arial, sans-serif" font-size="20" fill="#4834D4" text-anchor="middle" font-weight="bold">ISL DANCE-ALONG</text>
+  </g>
+
+  <!-- Stage Container -->
+  <g id="stage-container" transform="translate(200, 120)">
+    <!-- LED Screen Background -->
+    <g id="led-screen">
+      <rect x="0" y="0" width="800" height="500" fill="#1a1a2e" rx="10"/>
+      <!-- Diamond/Triangle Pattern -->
+      <g id="led-pattern">
+        <!-- Row 1 -->
+        <polygon points="50,50 100,80 50,110 0,80" fill="url(#ledGrad1)"/>
+        <polygon points="150,50 200,80 150,110 100,80" fill="url(#ledGrad2)"/>
+        <polygon points="250,50 300,80 250,110 200,80" fill="url(#ledGrad3)"/>
+        <polygon points="350,50 400,80 350,110 300,80" fill="url(#ledGrad4)"/>
+        <polygon points="450,50 500,80 450,110 400,80" fill="url(#ledGrad1)"/>
+        <polygon points="550,50 600,80 550,110 500,80" fill="url(#ledGrad2)"/>
+        <polygon points="650,50 700,80 650,110 600,80" fill="url(#ledGrad3)"/>
+        <polygon points="750,50 800,80 750,110 700,80" fill="url(#ledGrad4)"/>
+        <!-- Row 2 -->
+        <polygon points="100,140 150,170 100,200 50,170" fill="url(#ledGrad2)"/>
+        <polygon points="200,140 250,170 200,200 150,170" fill="url(#ledGrad3)"/>
+        <polygon points="300,140 350,170 300,200 250,170" fill="url(#ledGrad4)"/>
+        <polygon points="400,140 450,170 400,200 350,170" fill="url(#ledGrad1)"/>
+        <polygon points="500,140 550,170 500,200 450,170" fill="url(#ledGrad2)"/>
+        <polygon points="600,140 650,170 600,200 550,170" fill="url(#ledGrad3)"/>
+        <polygon points="700,140 750,170 700,200 650,170" fill="url(#ledGrad4)"/>
+        <!-- Row 3 -->
+        <polygon points="50,230 100,260 50,290 0,260" fill="url(#ledGrad3)"/>
+        <polygon points="150,230 200,260 150,290 100,260" fill="url(#ledGrad4)"/>
+        <polygon points="250,230 300,260 250,290 200,260" fill="url(#ledGrad1)"/>
+        <polygon points="350,230 400,260 350,290 300,260" fill="url(#ledGrad2)"/>
+        <polygon points="450,230 500,260 450,290 400,260" fill="url(#ledGrad3)"/>
+        <polygon points="550,230 600,260 550,290 500,260" fill="url(#ledGrad4)"/>
+        <polygon points="650,230 700,260 650,290 600,260" fill="url(#ledGrad1)"/>
+        <polygon points="750,230 800,260 750,290 700,260" fill="url(#ledGrad2)"/>
+        <!-- Row 4 -->
+        <polygon points="100,320 150,350 100,380 50,350" fill="url(#ledGrad4)"/>
+        <polygon points="200,320 250,350 200,380 150,350" fill="url(#ledGrad1)"/>
+        <polygon points="300,320 350,350 300,380 250,350" fill="url(#ledGrad2)"/>
+        <polygon points="400,320 450,350 400,380 350,350" fill="url(#ledGrad3)"/>
+        <polygon points="500,320 550,350 500,380 450,350" fill="url(#ledGrad4)"/>
+        <polygon points="600,320 650,350 600,380 550,350" fill="url(#ledGrad1)"/>
+        <polygon points="700,320 750,350 700,380 650,350" fill="url(#ledGrad2)"/>
+      </g>
+    </g>
+
+    <!-- Stage Floor -->
+    <g id="stage-floor">
+      <rect x="0" y="500" width="800" height="100" fill="url(#stageFloorGrad)" filter="url(#glow)"/>
+      <ellipse cx="400" cy="500" rx="400" ry="30" fill="#FFD700" opacity="0.2" filter="url(#glow)"/>
+    </g>
+
+    <!-- Spotlights -->
+    <ellipse cx="200" cy="0" rx="150" ry="200" fill="url(#spotlight1)" opacity="0.4"/>
+    <ellipse cx="400" cy="0" rx="150" ry="200" fill="url(#spotlight2)" opacity="0.3"/>
+    <ellipse cx="600" cy="0" rx="150" ry="200" fill="url(#spotlight1)" opacity="0.4"/>
+
+    <!-- Dancers -->
+    <g id="dancers">
+      <!-- LEFT DANCER (Girl - Pink/Purple) -->
+      <g id="dancer-left" class="dancer-part" transform="translate(200, 350)">
+        <g id="dancer-left-body" class="idle-animation">
+          <!-- Skirt/Lehenga -->
+          <g id="dancer-left-skirt">
+            <ellipse cx="0" cy="80" rx="35" ry="50" fill="#E056FD"/>
+            <ellipse cx="0" cy="75" rx="30" ry="45" fill="#FF6B9D"/>
+            <path d="M -35 80 Q 0 60 35 80" fill="#C44569"/>
+          </g>
+          <!-- Torso -->
+          <g id="dancer-left-torso" class="torso">
+            <rect x="-15" y="0" width="30" height="50" rx="15" fill="#FFB8E6"/>
+            <rect x="-12" y="5" width="24" height="40" rx="12" fill="#FF6B9D"/>
+          </g>
+          <!-- Dupatta -->
+          <path d="M -20 10 Q -30 30 -25 50 Q -20 70 -15 90" stroke="#FF6B9D" stroke-width="8" fill="none" opacity="0.7"/>
+          <path d="M 20 10 Q 30 30 25 50 Q 20 70 15 90" stroke="#FF6B9D" stroke-width="8" fill="none" opacity="0.7"/>
+          <!-- Left Arm -->
+          <g id="dancer-left-left-arm" transform="translate(-20, 15)">
+            <g id="dancer-left-left-upper-arm" class="arm-upper">
+              <ellipse cx="0" cy="0" rx="8" ry="25" fill="#FDB9C8" transform="rotate(-30)"/>
+            </g>
+            <g id="dancer-left-left-forearm" class="arm-forearm" transform="translate(0, 25) rotate(-30)">
+              <ellipse cx="0" cy="0" rx="7" ry="20" fill="#FDB9C8" transform="rotate(45)"/>
+              <!-- Hand -->
+              <circle cx="0" cy="20" r="6" fill="#FDB9C8"/>
+            </g>
+          </g>
+          <!-- Right Arm -->
+          <g id="dancer-left-right-arm" transform="translate(20, 15)">
+            <g id="dancer-left-right-upper-arm" class="arm-upper">
+              <ellipse cx="0" cy="0" rx="8" ry="25" fill="#FDB9C8" transform="rotate(30)"/>
+            </g>
+            <g id="dancer-left-right-forearm" class="arm-forearm" transform="translate(0, 25) rotate(30)">
+              <ellipse cx="0" cy="0" rx="7" ry="20" fill="#FDB9C8" transform="rotate(-45)"/>
+              <!-- Hand -->
+              <circle cx="0" cy="20" r="6" fill="#FDB9C8"/>
+            </g>
+          </g>
+          <!-- Head -->
+          <g id="dancer-left-head" class="head" transform="translate(0, -10)">
+            <circle cx="0" cy="0" r="25" fill="#F4C2A1"/>
+            <!-- Hair -->
+            <ellipse cx="0" cy="-15" rx="28" ry="20" fill="#2C1810"/>
+            <rect x="-28" y="-15" width="56" height="30" rx="14" fill="#2C1810"/>
+            <!-- Headband -->
+            <rect x="-25" y="-18" width="50" height="8" rx="4" fill="#FFD700"/>
+            <!-- Face -->
+            <circle cx="-8" cy="-5" r="2" fill="#2C1810"/>
+            <circle cx="8" cy="-5" r="2" fill="#2C1810"/>
+            <path d="M -6 2 Q 0 5 6 2" stroke="#2C1810" stroke-width="1.5" fill="none"/>
+            <!-- Bindi -->
+            <circle cx="0" cy="-8" r="2" fill="#E056FD"/>
+            <!-- Earrings -->
+            <circle cx="-22" cy="0" r="3" fill="#FFD700"/>
+            <circle cx="22" cy="0" r="3" fill="#FFD700"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- CENTER DANCER (Boy - Purple/Gold) -->
+      <g id="dancer-center" class="dancer-part" transform="translate(400, 350)">
+        <g id="dancer-center-body" class="idle-animation">
+          <!-- Legs/Dhoti -->
+          <g id="dancer-center-legs">
+            <rect x="-12" y="50" width="24" height="60" rx="5" fill="#6C5CE7"/>
+            <rect x="-10" y="55" width="20" height="55" rx="4" fill="#A29BFE"/>
+            <!-- Dhoti folds -->
+            <path d="M -12 70 Q -5 75 0 70 Q 5 75 12 70" stroke="#4834D4" stroke-width="2" fill="none"/>
+          </g>
+          <!-- Torso/Kurta -->
+          <g id="dancer-center-torso" class="torso">
+            <rect x="-18" y="0" width="36" height="55" rx="18" fill="#FFD700"/>
+            <rect x="-15" y="5" width="30" height="45" rx="15" fill="#F6C23E"/>
+            <!-- Kurta collar -->
+            <path d="M -10 5 L 0 15 L 10 5" stroke="#E6B800" stroke-width="2" fill="none"/>
+          </g>
+          <!-- Dupatta -->
+          <path d="M -25 15 Q -35 35 -30 55 Q -25 75 -20 95" stroke="#FF6B9D" stroke-width="10" fill="none" opacity="0.7"/>
+          <path d="M 25 15 Q 35 35 30 55 Q 25 75 20 95" stroke="#FF6B9D" stroke-width="10" fill="none" opacity="0.7"/>
+          <!-- Left Arm -->
+          <g id="dancer-center-left-arm" transform="translate(-25, 20)">
+            <g id="dancer-center-left-upper-arm" class="arm-upper">
+              <ellipse cx="0" cy="0" rx="9" ry="28" fill="#F4C2A1" transform="rotate(0)"/>
+            </g>
+            <g id="dancer-center-left-forearm" class="arm-forearm" transform="translate(0, 28) rotate(0)">
+              <ellipse cx="0" cy="0" rx="8" ry="22" fill="#F4C2A1" transform="rotate(0)"/>
+              <!-- Hand -->
+              <circle cx="0" cy="22" r="7" fill="#F4C2A1"/>
+            </g>
+          </g>
+          <!-- Right Arm -->
+          <g id="dancer-center-right-arm" transform="translate(25, 20)">
+            <g id="dancer-center-right-upper-arm" class="arm-upper">
+              <ellipse cx="0" cy="0" rx="9" ry="28" fill="#F4C2A1" transform="rotate(0)"/>
+            </g>
+            <g id="dancer-center-right-forearm" class="arm-forearm" transform="translate(0, 28) rotate(0)">
+              <ellipse cx="0" cy="0" rx="8" ry="22" fill="#F4C2A1" transform="rotate(0)"/>
+              <!-- Hand -->
+              <circle cx="0" cy="22" r="7" fill="#F4C2A1"/>
+            </g>
+          </g>
+          <!-- Head -->
+          <g id="dancer-center-head" class="head" transform="translate(0, -5)">
+            <circle cx="0" cy="0" r="27" fill="#F4C2A1"/>
+            <!-- Hair -->
+            <ellipse cx="0" cy="-12" rx="30" ry="18" fill="#2C1810"/>
+            <rect x="-30" y="-12" width="60" height="25" rx="15" fill="#2C1810"/>
+            <!-- Head ornament -->
+            <circle cx="0" cy="-15" r="5" fill="#FFD700"/>
+            <circle cx="0" cy="-15" r="3" fill="#E6B800"/>
+            <!-- Face -->
+            <circle cx="-9" cy="-3" r="2.5" fill="#2C1810"/>
+            <circle cx="9" cy="-3" r="2.5" fill="#2C1810"/>
+            <path d="M -7 3 Q 0 6 7 3" stroke="#2C1810" stroke-width="2" fill="none"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- RIGHT DANCER (Girl - Orange/Gold) -->
+      <g id="dancer-right" class="dancer-part" transform="translate(600, 350)">
+        <g id="dancer-right-body" class="idle-animation">
+          <!-- Skirt/Lehenga -->
+          <g id="dancer-right-skirt">
+            <ellipse cx="0" cy="80" rx="35" ry="50" fill="#FF8C42"/>
+            <ellipse cx="0" cy="75" rx="30" ry="45" fill="#FFA500"/>
+            <path d="M -35 80 Q 0 60 35 80" fill="#FF6B35"/>
+          </g>
+          <!-- Torso -->
+          <g id="dancer-right-torso" class="torso">
+            <rect x="-15" y="0" width="30" height="50" rx="15" fill="#FFB347"/>
+            <rect x="-12" y="5" width="24" height="40" rx="12" fill="#FFA500"/>
+          </g>
+          <!-- Dupatta -->
+          <path d="M -20 10 Q -30 30 -25 50 Q -20 70 -15 90" stroke="#FF8C42" stroke-width="8" fill="none" opacity="0.7"/>
+          <path d="M 20 10 Q 30 30 25 50 Q 20 70 15 90" stroke="#FF8C42" stroke-width="8" fill="none" opacity="0.7"/>
+          <!-- Left Arm -->
+          <g id="dancer-right-left-arm" transform="translate(-20, 15)">
+            <g id="dancer-right-left-upper-arm" class="arm-upper">
+              <ellipse cx="0" cy="0" rx="8" ry="25" fill="#FFB88C" transform="rotate(-30)"/>
+            </g>
+            <g id="dancer-right-left-forearm" class="arm-forearm" transform="translate(0, 25) rotate(-30)">
+              <ellipse cx="0" cy="0" rx="7" ry="20" fill="#FFB88C" transform="rotate(45)"/>
+              <!-- Hand -->
+              <circle cx="0" cy="20" r="6" fill="#FFB88C"/>
+            </g>
+          </g>
+          <!-- Right Arm -->
+          <g id="dancer-right-right-arm" transform="translate(20, 15)">
+            <g id="dancer-right-right-upper-arm" class="arm-upper">
+              <ellipse cx="0" cy="0" rx="8" ry="25" fill="#FFB88C" transform="rotate(30)"/>
+            </g>
+            <g id="dancer-right-right-forearm" class="arm-forearm" transform="translate(0, 25) rotate(30)">
+              <ellipse cx="0" cy="0" rx="7" ry="20" fill="#FFB88C" transform="rotate(-45)"/>
+              <!-- Hand -->
+              <circle cx="0" cy="20" r="6" fill="#FFB88C"/>
+            </g>
+          </g>
+          <!-- Head -->
+          <g id="dancer-right-head" class="head" transform="translate(0, -10)">
+            <circle cx="0" cy="0" r="25" fill="#F4C2A1"/>
+            <!-- Hair -->
+            <ellipse cx="0" cy="-15" rx="28" ry="20" fill="#2C1810"/>
+            <rect x="-28" y="-15" width="56" height="30" rx="14" fill="#2C1810"/>
+            <!-- Open hair style -->
+            <path d="M -20 -10 Q -15 -20 -10 -15 Q -5 -20 0 -15 Q 5 -20 10 -15 Q 15 -20 20 -10" stroke="#2C1810" stroke-width="3" fill="none"/>
+            <!-- Face -->
+            <circle cx="-8" cy="-5" r="2" fill="#2C1810"/>
+            <circle cx="8" cy="-5" r="2" fill="#2C1810"/>
+            <path d="M -6 2 Q 0 5 6 2" stroke="#2C1810" stroke-width="1.5" fill="none"/>
+            <!-- Bindi -->
+            <circle cx="0" cy="-8" r="2" fill="#FF6B35"/>
+            <!-- Earrings -->
+            <circle cx="-22" cy="0" r="3" fill="#FFD700"/>
+            <circle cx="22" cy="0" r="3" fill="#FFD700"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- Left UI Panel -->
+  <g id="ui-left-panel" transform="translate(50, 200)">
+    <!-- Drum Button -->
+    <g id="drum-button" class="button" onclick="playIdleDance()">
+      <circle cx="0" cy="0" r="40" fill="#8B4513" stroke="#654321" stroke-width="3"/>
+      <circle cx="0" cy="0" r="35" fill="#A0522D"/>
+      <!-- Drum pattern -->
+      <circle cx="0" cy="0" r="25" fill="none" stroke="#654321" stroke-width="2"/>
+      <line x1="-15" y1="-15" x2="15" y2="15" stroke="#654321" stroke-width="2"/>
+      <line x1="15" y1="-15" x2="-15" y2="15" stroke="#654321" stroke-width="2"/>
+    </g>
+
+    <!-- Hand Sign Buttons -->
+    <g id="hand-signs" transform="translate(0, 120)">
+      <!-- V Sign Button -->
+      <g id="v-sign-button" class="button" onclick="playMove('V_SIGN')" transform="translate(0, 0)">
+        <rect x="-35" y="-35" width="70" height="70" rx="10" fill="#FF6B6B" stroke="#C44569" stroke-width="2"/>
+        <!-- V Hand -->
+        <g transform="translate(0, 0)">
+          <ellipse cx="-8" cy="0" rx="6" ry="15" fill="#F4C2A1" transform="rotate(-45)"/>
+          <ellipse cx="8" cy="0" rx="6" ry="15" fill="#F4C2A1" transform="rotate(45)"/>
+          <circle cx="-12" cy="-8" r="4" fill="#F4C2A1"/>
+          <circle cx="12" cy="-8" r="4" fill="#F4C2A1"/>
+          <circle cx="0" cy="-15" r="5" fill="#F4C2A1"/>
+        </g>
+      </g>
+
+      <!-- Open Palm Button -->
+      <g id="open-palm-button" class="button" onclick="playMove('OPEN_PALM')" transform="translate(0, 100)">
+        <rect x="-35" y="-35" width="70" height="70" rx="10" fill="#4ECDC4" stroke="#44A08D" stroke-width="2"/>
+        <!-- Open Hand -->
+        <g transform="translate(0, 0)">
+          <ellipse cx="0" cy="0" rx="8" ry="20" fill="#F4C2A1" transform="rotate(0)"/>
+          <circle cx="-8" cy="-10" r="3" fill="#F4C2A1"/>
+          <circle cx="0" cy="-12" r="3" fill="#F4C2A1"/>
+          <circle cx="8" cy="-10" r="3" fill="#F4C2A1"/>
+          <circle cx="-4" cy="-15" r="3" fill="#F4C2A1"/>
+          <circle cx="4" cy="-15" r="3" fill="#F4C2A1"/>
+        </g>
+      </g>
+
+      <!-- Three Finger Button -->
+      <g id="three-finger-button" class="button" onclick="playMove('THREE_FINGER')" transform="translate(0, 200)">
+        <rect x="-35" y="-35" width="70" height="70" rx="10" fill="#FFD93D" stroke="#F6C23E" stroke-width="2"/>
+        <!-- Three Finger Hand -->
+        <g transform="translate(0, 5)">
+          <ellipse cx="0" cy="0" rx="6" ry="18" fill="#F4C2A1"/>
+          <circle cx="-6" cy="-8" r="3" fill="#F4C2A1"/>
+          <circle cx="0" cy="-10" r="3" fill="#F4C2A1"/>
+          <circle cx="6" cy="-8" r="3" fill="#F4C2A1"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- Right Side UI -->
+  <g id="ui-right" transform="translate(1050, 150)">
+    <!-- Watch Me Text -->
+    <text x="0" y="0" font-family="Arial Black, sans-serif" font-size="32" fill="#FFD93D" stroke="#FFFFFF" stroke-width="2" font-weight="bold">Watch Me!</text>
+    
+    <!-- Choreographer -->
+    <g id="choreographer" transform="translate(0, 80)">
+      <!-- Body -->
+      <rect x="-25" y="0" width="50" height="80" rx="25" fill="#FF6B9D"/>
+      <rect x="-20" y="5" width="40" height="70" rx="20" fill="#E056FD"/>
+      <!-- Head -->
+      <circle cx="0" cy="-15" r="20" fill="#F4C2A1"/>
+      <!-- Mustache -->
+      <path d="M -10 -5 Q 0 -8 10 -5" stroke="#2C1810" stroke-width="3" fill="none"/>
+      <!-- Eyes -->
+      <circle cx="-6" cy="-12" r="2" fill="#2C1810"/>
+      <circle cx="6" cy="-12" r="2" fill="#2C1810"/>
+      <!-- Arms holding card -->
+      <g transform="translate(-30, 20)">
+        <ellipse cx="0" cy="0" rx="6" ry="25" fill="#F4C2A1" transform="rotate(-20)"/>
+      </g>
+      <g transform="translate(30, 20)">
+        <ellipse cx="0" cy="0" rx="6" ry="25" fill="#F4C2A1" transform="rotate(20)"/>
+      </g>
+      <!-- Card with V -->
+      <g transform="translate(50, 10)">
+        <rect x="-25" y="-30" width="50" height="60" rx="5" fill="#FFFFFF" stroke="#6C5CE7" stroke-width="3"/>
+        <text x="0" y="5" font-family="Arial Black, sans-serif" font-size="40" fill="#6C5CE7" text-anchor="middle" font-weight="bold">V</text>
+      </g>
+    </g>
+
+    <!-- Arrow pointing to right dancer -->
+    <g id="arrow" transform="translate(-100, 200)">
+      <path d="M 0 0 Q -50 -30 -100 0" stroke="#FFD93D" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M -100 0 L -85 -10 M -100 0 L -85 10" stroke="#FFD93D" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <script>
+    <![CDATA[
+      let idleAnimationInterval = null;
+      let currentMove = null;
+
+      function playIdleDance() {
+        // Stop any current animation
+        if (idleAnimationInterval) {
+          clearInterval(idleAnimationInterval);
+        }
+        if (currentMove) {
+          currentMove.cancel();
+        }
+
+        // Add idle animation class to all dancers
+        const dancers = ['dancer-left-body', 'dancer-center-body', 'dancer-right-body'];
+        dancers.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.classList.add('idle-animation');
+          }
+        });
+
+        // Reset arm positions
+        resetAllDancers();
+      }
+
+      function resetAllDancers() {
+        const armParts = [
+          'dancer-left-left-upper-arm', 'dancer-left-left-forearm',
+          'dancer-left-right-upper-arm', 'dancer-left-right-forearm',
+          'dancer-center-left-upper-arm', 'dancer-center-left-forearm',
+          'dancer-center-right-upper-arm', 'dancer-center-right-forearm',
+          'dancer-right-left-upper-arm', 'dancer-right-left-forearm',
+          'dancer-right-right-upper-arm', 'dancer-right-right-forearm'
+        ];
+
+        armParts.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.style.transform = '';
+          }
+        });
+
+        // Reset head and torso
+        ['dancer-left-head', 'dancer-center-head', 'dancer-right-head'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.style.transform = '';
+          }
+        });
+      }
+
+      function playMove(moveName) {
+        // Stop idle animation
+        const dancers = ['dancer-left-body', 'dancer-center-body', 'dancer-right-body'];
+        dancers.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.classList.remove('idle-animation');
+          }
+        });
+
+        if (idleAnimationInterval) {
+          clearInterval(idleAnimationInterval);
+          idleAnimationInterval = null;
+        }
+
+        // Cancel previous move
+        if (currentMove) {
+          currentMove.cancel();
+        }
+
+        const duration = 2000;
+        const dancersList = ['left', 'center', 'right'];
+
+        switch(moveName) {
+          case 'V_SIGN':
+            dancersList.forEach(dancer => {
+              // Left arm up and out
+              const leftUpper = document.getElementById(`dancer-${dancer}-left-upper-arm`);
+              const leftForearm = document.getElementById(`dancer-${dancer}-left-forearm`);
+              if (leftUpper) {
+                leftUpper.animate([
+                  { transform: 'rotate(-30deg)' },
+                  { transform: 'rotate(-60deg)' }
+                ], { duration: duration / 2, fill: 'forwards' });
+              }
+              if (leftForearm) {
+                leftForearm.animate([
+                  { transform: 'translate(0, 25px) rotate(-30deg)' },
+                  { transform: 'translate(0, 25px) rotate(-45deg)' }
+                ], { duration: duration / 2, fill: 'forwards' });
+              }
+
+              // Right arm up and out
+              const rightUpper = document.getElementById(`dancer-${dancer}-right-upper-arm`);
+              const rightForearm = document.getElementById(`dancer-${dancer}-right-forearm`);
+              if (rightUpper) {
+                rightUpper.animate([
+                  { transform: 'rotate(30deg)' },
+                  { transform: 'rotate(60deg)' }
+                ], { duration: duration / 2, fill: 'forwards' });
+              }
+              if (rightForearm) {
+                rightForearm.animate([
+                  { transform: 'translate(0, 25px) rotate(30deg)' },
+                  { transform: 'translate(0, 25px) rotate(45deg)' }
+                ], { duration: duration / 2, fill: 'forwards' });
+              }
+
+              // Body bounce
+              const body = document.getElementById(`dancer-${dancer}-body`);
+              if (body) {
+                body.animate([
+                  { transform: 'translateY(0)' },
+                  { transform: 'translateY(-8px)' },
+                  { transform: 'translateY(0)' }
+                ], { duration: duration, iterations: 2 });
+              }
+
+              // Head tilt
+              const head = document.getElementById(`dancer-${dancer}-head`);
+              if (head) {
+                head.animate([
+                  { transform: 'translate(0, -10px) rotate(0deg)' },
+                  { transform: 'translate(0, -10px) rotate(5deg)' },
+                  { transform: 'translate(0, -10px) rotate(0deg)' }
+                ], { duration: duration });
+              }
+            });
+            break;
+
+          case 'OPEN_PALM':
+            dancersList.forEach(dancer => {
+              // Arms spread wide
+              const leftUpper = document.getElementById(`dancer-${dancer}-left-upper-arm`);
+              const leftForearm = document.getElementById(`dancer-${dancer}-left-forearm`);
+              if (leftUpper) {
+                leftUpper.animate([
+                  { transform: 'rotate(-30deg)' },
+                  { transform: 'rotate(-90deg)' }
+                ], { duration: duration / 2, fill: 'forwards' });
+              }
+              if (leftForearm) {
+                leftForearm.animate([
+                  { transform: 'translate(0, 25px) rotate(-30deg)' },
+                  { transform: 'translate(0, 25px) rotate(0deg)' }
+                ], { duration: duration / 2, fill: 'forwards' });
+              }
+
+              const rightUpper = document.getElementById(`dancer-${dancer}-right-upper-arm`);
+              const rightForearm = document.getElementById(`dancer-${dancer}-right-forearm`);
+              if (rightUpper) {
+                rightUpper.animate([
+                  { transform: 'rotate(30deg)' },
+                  { transform: 'rotate(90deg)' }
+                ], { duration: duration / 2, fill: 'forwards' });
+              }
+              if (rightForearm) {
+                rightForearm.animate([
+                  { transform: 'translate(0, 25px) rotate(30deg)' },
+                  { transform: 'translate(0, 25px) rotate(0deg)' }
+                ], { duration: duration / 2, fill: 'forwards' });
+              }
+
+              // Slight spin
+              const body = document.getElementById(`dancer-${dancer}-body`);
+              if (body) {
+                body.animate([
+                  { transform: 'translateY(0) rotate(0deg)' },
+                  { transform: 'translateY(-5px) rotate(10deg)' },
+                  { transform: 'translateY(0) rotate(0deg)' }
+                ], { duration: duration, iterations: 2 });
+              }
+            });
+            break;
+
+          case 'THREE_FINGER':
+            dancersList.forEach(dancer => {
+              // One arm up
+              const rightUpper = document.getElementById(`dancer-${dancer}-right-upper-arm`);
+              const rightForearm = document.getElementById(`dancer-${dancer}-right-forearm`);
+              if (rightUpper) {
+                rightUpper.animate([
+                  { transform: 'rotate(30deg)' },
+                  { transform: 'rotate(-60deg)' }
+                ], { duration: duration / 2, fill: 'forwards' });
+              }
+              if (rightForearm) {
+                rightForearm.animate([
+                  { transform: 'translate(0, 25px) rotate(30deg)' },
+                  { transform: 'translate(0, 25px) rotate(-30deg)' }
+                ], { duration: duration / 2, fill: 'forwards' });
+              }
+
+              // One arm sideways
+              const leftUpper = document.getElementById(`dancer-${dancer}-left-upper-arm`);
+              const leftForearm = document.getElementById(`dancer-${dancer}-left-forearm`);
+              if (leftUpper) {
+                leftUpper.animate([
+                  { transform: 'rotate(-30deg)' },
+                  { transform: 'rotate(-90deg)' }
+                ], { duration: duration / 2, fill: 'forwards' });
+              }
+              if (leftForearm) {
+                leftForearm.animate([
+                  { transform: 'translate(0, 25px) rotate(-30deg)' },
+                  { transform: 'translate(0, 25px) rotate(0deg)' }
+                ], { duration: duration / 2, fill: 'forwards' });
+              }
+
+              // Body sway
+              const body = document.getElementById(`dancer-${dancer}-body`);
+              if (body) {
+                body.animate([
+                  { transform: 'translateX(0) translateY(0)' },
+                  { transform: 'translateX(5px) translateY(-3px)' },
+                  { transform: 'translateX(0) translateY(0)' }
+                ], { duration: duration });
+              }
+            });
+            break;
+        }
+
+        // Reset after animation
+        setTimeout(() => {
+          resetAllDancers();
+          playIdleDance();
+        }, duration);
+      }
+
+      // Initialize with idle dance
+      window.addEventListener('load', () => {
+        playIdleDance();
+      });
+    ]]>
+  </script>
+</svg>
+

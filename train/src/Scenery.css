@@ -1,0 +1,81 @@
+/* Scenery elements for the train game */
+
+/* Animated Sun */
+.sun {
+  position: absolute;
+  top: 4vh;
+  left: 5vw;
+  width: clamp(120px, 12vw, 170px);
+  height: clamp(120px, 12vw, 170px);
+  background: radial-gradient(circle, #fff9c4, #ffeb3b, #ffa000);
+  border-radius: 50%;
+  box-shadow: 0 0 clamp(40px, 4vw, 60px) rgba(255, 193, 7, 0.8);
+  animation: glow 2s ease-in-out infinite;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes glow {
+  0%, 100% { 
+    transform: scale(1);
+    box-shadow: 0 0 clamp(40px, 4vw, 60px) rgba(255, 193, 7, 0.8);
+  }
+  50% { 
+    transform: scale(1.05);
+    box-shadow: 0 0 clamp(55px, 5.5vw, 80px) rgba(255, 193, 7, 1);
+  }
+}
+
+.ground-pattern {
+  position: absolute;
+  bottom: 0%;
+  width: 100%;
+  height: 40%;
+  background: url('/assets/grass.png') center 60% / 100% 100% no-repeat;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Train tracks */
+.tracks-container {
+  position: absolute;
+  bottom: 18%;
+  width: 100%;
+  height: 8%;
+  perspective: 500px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.tracks {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.rail {
+  position: absolute;
+  width: 100%;
+  height: clamp(5px, 0.6vh, 8px);
+  background: #696969;
+  border-radius: 4px;
+}
+
+.rail-top {
+  top: 20%;
+}
+
+.rail-bottom {
+  bottom: 20%;
+}
+
+.sleeper {
+  position: absolute;
+  width: clamp(80px, 8vw, 120px);
+  height: clamp(12px, 1.2vh, 18px);
+  background: #8B4513;
+  border-radius: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+

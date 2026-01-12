@@ -1,0 +1,449 @@
+/* Train styles based on moving-train-animation */
+
+.train-container {
+  position: absolute;
+  bottom: 25%;
+  left: 5%;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(10px, 1.5vw, 15px);
+}
+
+/* Train entering from left */
+.train-entering {
+  animation: train-enter-with-bounce 2s ease-out forwards;
+}
+
+/* Train stopped in center */
+.train-stopped {
+  animation: train-bounce-stopped 0.3s infinite;
+  transform: translateX(0);
+}
+
+/* Train exiting to right */
+.train-exiting {
+  animation: train-exit-with-bounce 3s ease-in forwards;
+}
+
+@keyframes train-enter-with-bounce {
+  0% {
+    transform: translateX(100vw) translateY(0);
+  }
+  95% {
+    transform: translateX(0) translateY(0);
+  }
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+}
+
+@keyframes train-exit-with-bounce {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  100% {
+    transform: translateX(-100vw) translateY(0);
+  }
+}
+
+@keyframes train-bounce-stopped {
+  0%, 100% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(0) translateY(-2px);
+  }
+}
+
+.train {
+  position: relative;
+  height: auto;
+  width: auto;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(10px, 1.5vw, 15px);
+}
+
+@media (max-width: 768px) {
+  .train {
+    transform: scale(0.7);
+  }
+  
+  .train-container {
+    left: 2%;
+    bottom: 20%;
+  }
+}
+
+@media (max-width: 480px) {
+  .train {
+    transform: scale(0.5);
+  }
+  
+  .train-container {
+    left: 0%;
+    bottom: 18%;
+  }
+}
+
+/* Train Engine SVG */
+.train-engine-svg {
+  width: clamp(250px, 30vw, 400px);
+  height: auto;
+  align-self: flex-end;
+  margin-bottom: clamp(-15px, -1.5vh, -20px);
+  z-index: 2;
+}
+/* Old wheel system - hidden, using new engine wheels */
+.wheel-holder {
+  display: none;
+}
+
+.wheel {
+  animation: rotate 2s linear infinite;
+  background: orange;
+  border: 0.3rem solid rgba(0, 0, 0, 0.6);
+  border-radius: 50%;
+  height: 2.8rem;
+  left: 1rem;
+  position: absolute;
+  width: 2.8rem;
+}
+
+.wheel-2 {
+  left: 4.5rem;
+  z-index: 1;
+}
+
+.wheel-3 {
+  border-width: 0.5rem;
+  height: 3.8rem;
+  left: 8.7rem;
+  top: -1.1rem;
+  width: 3.8rem;
+}
+
+.wheel-4 {
+  left: 15.7rem;
+}
+
+.wheel-5 {
+  left: 19.5rem;
+}
+
+.wheel-6 {
+  left: 25.7rem;
+}
+
+.wheel-7 {
+  left: 29.5rem;
+}
+
+.wheel-8 {
+  left: 35.7rem;
+}
+
+.wheel-9 {
+  left: 39.5rem;
+}
+
+.wheel::before,
+.wheel::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.wheel::before {
+  background: rgba(0, 0, 0, 0.3);
+  height: 86%;
+  width: 0.2rem;
+}
+
+.wheel::after {
+  background: #996300;
+  background: radial-gradient(circle at center, #b37400 30%, #996300 30%);
+  border-radius: 50%;
+  height: 40%;
+  width: 40%;
+}
+
+.wheel-joint {
+  animation: wheel-joint 2s linear infinite;
+  background: white;
+  border-radius: 0.6rem;
+  height: 0.4rem;
+  position: absolute;
+  right: 0.4rem;
+  top: calc(50% - 0.2rem);
+  transform-origin: 100% 50%;
+  width: 3.6rem;
+  z-index: 1;
+}
+
+.wheel-joint::before,
+.wheel-joint::after {
+  background: #333333;
+  border: 0.1rem solid white;
+  border-radius: 50%;
+  content: "";
+  height: 0.8rem;
+  position: absolute;
+  top: 50%;
+  transform: translate(0, -50%);
+  width: 0.8rem;
+}
+
+.wheel-joint::before {
+  left: -0.4rem;
+}
+
+.wheel-joint::after {
+  right: -0.4rem;
+}
+
+.wheel-joint-2 {
+  left: 1.8rem;
+  right: auto;
+  transform: rotate(-15deg);
+  transform-origin: 0 50%;
+  width: 4.4rem;
+}
+
+.wheel-joint-2::before {
+  height: 1.1rem;
+  width: 1.1rem;
+}
+
+/* Compartments - New SVG-style design */
+.compartment {
+  animation: body-upDown 0.3s infinite;
+  position: relative;
+  height: clamp(180px, 18vh, 230px);
+  width: clamp(150px, 15vw, 200px);
+  border-radius: 20px;
+  border: clamp(3px, 0.3vw, 4px) solid #1E3A5F;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: clamp(15px, 1.5vh, 22px);
+}
+
+/* Compartments - positioned using flexbox gap */
+.compartment-red {
+  background: #FF6B6B;
+  border-radius: 20px;
+}
+
+.compartment-yellow {
+  animation: body-upDown 0.3s 0.1s infinite;
+  background: #FFD93D;
+  border-radius: 20px;
+}
+
+.compartment-green {
+  animation: body-upDown 0.3s 0.2s infinite;
+  background: #6BCF7F;
+  border-radius: 20px;
+}
+
+/* Top cap */
+.compartment-top-cap {
+  width: 80%;
+  height: 10%;
+  border-radius: 11px;
+  margin-top: -1%;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.compartment-red .compartment-top-cap {
+  background: #FF5252;
+}
+
+.compartment-yellow .compartment-top-cap {
+  background: #FFC720;
+}
+
+.compartment-green .compartment-top-cap {
+  background: #4ECB71;
+}
+
+/* Letter card */
+.compartment-letter-card {
+  width: 70%;
+  height: 61%;
+  background: #F5F5F5;
+  border-radius: 12px;
+  border: clamp(2px, 0.25vw, 3px) solid #1E3A5F;
+  margin-top: 6.5%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.compartment-red .compartment-letter-card {
+  border-color: #FF6B6B;
+}
+
+.compartment-yellow .compartment-letter-card {
+  border-color: #FFD93D;
+}
+
+.compartment-green .compartment-letter-card {
+  border-color: #6BCF7F;
+}
+
+.compartment-red .compartment-letter-card {
+  border-color: #FF6B6B;
+  background: #E8F5E9;
+}
+
+.compartment-yellow .compartment-letter-card {
+  border-color: #FFD93D;
+  background: #FFF9C4;
+}
+
+.compartment-green .compartment-letter-card {
+  border-color: #6BCF7F;
+  background: #E8F5E9;
+}
+
+/* Letter in card */
+.compartment-letter {
+  font-size: clamp(50px, 6vw, 85px);
+  font-weight: bold;
+  font-family: 'Fredoka', sans-serif;
+  color: #3D4F5C;
+  user-select: none;
+  z-index: 10;
+  position: relative;
+  line-height: 1;
+}
+
+.compartment-yellow .compartment-letter {
+  color: #FFD93D;
+}
+
+/* Wheels */
+.compartment-wheel {
+  position: absolute;
+  bottom: -15%;
+  width: 30%;
+  height: 26%;
+  background: #87CEEB;
+  border: clamp(3px, 0.3vw, 4px) solid #1E3A5F;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.compartment-wheel::before {
+  content: '';
+  width: 55%;
+  height: 55%;
+  background: white;
+  border: clamp(2px, 0.25vw, 3px) solid #1E3A5F;
+  border-radius: 50%;
+}
+
+.compartment-wheel::after {
+  content: '';
+  position: absolute;
+  width: 33%;
+  height: 33%;
+  background: #87CEEB;
+  border-radius: 50%;
+}
+
+.compartment-wheel.wheel-left {
+  left: 12.5%;
+}
+
+.compartment-wheel.wheel-right {
+  right: 12.5%;
+}
+
+/* Connector between cars */
+.compartment-connector {
+  position: absolute;
+  right: -9%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 9%;
+  height: 5%;
+  background: #3D4F5C;
+  border-radius: 2px;
+}
+
+/* Shake animation */
+.compartment.shake {
+  animation: shake 0.5s ease-in-out, body-upDown 0.3s infinite 0.5s;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(clamp(-6px, -0.5vw, -8px));
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(clamp(6px, 0.5vw, 8px));
+  }
+}
+
+/* Animations */
+@keyframes up-down {
+  0%, 100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -0.3rem);
+  }
+}
+
+@keyframes rotate {
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes body-upDown {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes move-smoke {
+  0% {
+    filter: blur(0);
+    opacity: 1;
+  }
+  50% {
+    filter: blur(0.2rem);
+    opacity: 0.6;
+    transform: translate(0, -3rem) scale(2);
+  }
+  100% {
+    filter: blur(0.3rem);
+    opacity: 0;
+    transform: translate(2.5rem, -6rem) scale(3);
+  }
+}
+
+@keyframes wheel-joint {
+  100% {
+    transform: rotate(360deg);
+  }
+}

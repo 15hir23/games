@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Train Kids Game</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+    }
+
+    .game-container {
+      width: 100vw;
+      height: 100vh;
+      background: 
+        url('assets/bg.png') center center / 100% auto no-repeat,
+        linear-gradient(to bottom, #87CEEB 0%, #B0E0E6 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Ground pattern with grass.png */
+    .ground-pattern {
+      position: absolute;
+      bottom: 0%;
+      width: 100%;
+      height: 40%;
+      background: url('assets/grass.png') center 60% / 100% 100% no-repeat;
+    }
+
+    /* Clouds */
+    .cloud {
+      position: absolute;
+      background: white;
+      border-radius: 100px;
+      animation: float 20s infinite linear;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: '';
+      position: absolute;
+      background: white;
+      border-radius: 100px;
+    }
+
+    .cloud1 {
+      width: 80px;
+      height: 30px;
+      top: 10%;
+      left: -100px;
+    }
+
+    .cloud1::before {
+      width: 40px;
+      height: 40px;
+      top: -15px;
+      left: 10px;
+    }
+
+    .cloud1::after {
+      width: 50px;
+      height: 35px;
+      top: -10px;
+      right: 10px;
+    }
+
+    .cloud2 {
+      width: 100px;
+      height: 35px;
+      top: 20%;
+      left: -150px;
+      animation-delay: -5s;
+    }
+
+    .cloud2::before {
+      width: 50px;
+      height: 50px;
+      top: -20px;
+      left: 15px;
+    }
+
+    .cloud2::after {
+      width: 60px;
+      height: 40px;
+      top: -15px;
+      right: 15px;
+    }
+
+    .cloud3 {
+      width: 70px;
+      height: 28px;
+      top: 35%;
+      left: -120px;
+      animation-delay: -10s;
+    }
+
+    .cloud3::before {
+      width: 35px;
+      height: 35px;
+      top: -12px;
+      left: 8px;
+    }
+
+    .cloud3::after {
+      width: 45px;
+      height: 32px;
+      top: -10px;
+      right: 8px;
+    }
+
+    @keyframes float {
+      0% {
+        left: -200px;
+      }
+      100% {
+        left: 110%;
+      }
+    }
+
+    /* Sun */
+    .sun {
+      position: absolute;
+      top: 8%;
+      right: 10%;
+      width: 80px;
+      height: 80px;
+      background: #FFD93D;
+      border-radius: 50%;
+      box-shadow: 0 0 40px rgba(255, 217, 61, 0.6);
+    }
+
+    /* Trees */
+    .tree {
+      position: absolute;
+      bottom: 25%;
+    }
+
+    .tree svg {
+      display: block;
+    }
+
+    .tree1 { left: 5%; }
+    .tree2 { left: 15%; }
+    .tree3 { right: 10%; }
+    .tree4 { right: 20%; }
+
+    /* Houses removed - using bg.png as background */
+
+    /* Train tracks */
+    .tracks-container {
+      position: absolute;
+      bottom: 18%;
+      width: 100%;
+      height: 8%;
+      perspective: 500px;
+    }
+
+    .tracks {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .rail {
+      position: absolute;
+      width: 100%;
+      height: 8px;
+      background: #696969;
+      border-radius: 4px;
+    }
+
+    .rail-top {
+      top: 20%;
+    }
+
+    .rail-bottom {
+      bottom: 20%;
+    }
+
+    .sleeper {
+      position: absolute;
+      width: 80px;
+      height: 12px;
+      background: #8B4513;
+      border-radius: 2px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* Train container */
+    .train-container {
+      position: absolute;
+      bottom: 25%;
+      left: 10%;
+      display: flex;
+      align-items: flex-end;
+      gap: 15px;
+    }
+
+    /* Train engine SVG */
+    .train-engine {
+      width: 240px;
+      height: auto;
+      align-self: flex-end;
+      margin-bottom: 0;
+    }
+
+    /* Compartment */
+    .compartment {
+      position: relative;
+      width: 120px;
+      height: 140px;
+      border-radius: 20px;
+      border: 4px solid #1E3A5F;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .compartment-red {
+      background: #FF6B6B;
+    }
+
+    .compartment-yellow {
+      background: #FFD93D;
+    }
+
+    .compartment-green {
+      background: #6BCF7F;
+    }
+
+    .compartment-red .compartment-top-cap {
+      background: #FF5252;
+    }
+
+    .compartment-yellow .compartment-top-cap {
+      background: #FFC720;
+    }
+
+    .compartment-green .compartment-top-cap {
+      background: #4ECB71;
+    }
+
+    .compartment-top-cap {
+      width: 95px;
+      height: 22px;
+      border-radius: 11px;
+      margin-top: -2px;
+    }
+
+    .compartment-letter-card {
+      width: 85px;
+      height: 85px;
+      background: #F5F5F5;
+      border-radius: 12px;
+      border: 3px solid #1E3A5F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 15px;
+    }
+
+    .compartment-letter {
+      font-size: 52px;
+      font-weight: bold;
+      color: #3D4F5C;
+    }
+
+    .compartment-yellow .compartment-letter {
+      color: #FFD93D;
+    }
+
+    .compartment-wheel {
+      position: absolute;
+      bottom: -22px;
+      width: 36px;
+      height: 36px;
+      background: #87CEEB;
+      border: 4px solid #1E3A5F;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .compartment-wheel::before {
+      content: '';
+      width: 20px;
+      height: 20px;
+      background: white;
+      border: 3px solid #1E3A5F;
+      border-radius: 50%;
+    }
+
+    .compartment-wheel::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: #87CEEB;
+      border-radius: 50%;
+    }
+
+    .wheel-left {
+      left: 15px;
+    }
+
+    .wheel-right {
+      right: 15px;
+    }
+
+    .compartment-connector {
+      position: absolute;
+      right: -18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 12px;
+      background: #3D4F5C;
+      border-radius: 2px;
+    }
+
+    /* Shake animation */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+      20%, 40%, 60%, 80% { transform: translateX(5px); }
+    }
+
+    .shake {
+      animation: shake 0.5s;
+    }
+
+    /* Generate sleepers dynamically with inline styles via JS */
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <!-- Ground pattern -->
+    <div class="ground-pattern"></div>
+    
+    <!-- Sky elements -->
+    <div class="sun"></div>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+
+    <!-- Trees -->
+    <div class="tree tree1">
+      <svg width="100" height="150" viewBox="0 0 100 150">
+        <!-- Trunk -->
+        <line x1="50" y1="150" x2="50" y2="80" stroke="#8B4513" stroke-width="8" stroke-linecap="round"/>
+        
+        <!-- Main branches -->
+        <line x1="50" y1="80" x2="35" y2="65" stroke="#654321" stroke-width="5" stroke-linecap="round"/>
+        <line x1="50" y1="80" x2="65" y2="65" stroke="#654321" stroke-width="5" stroke-linecap="round"/>
+        <line x1="35" y1="65" x2="25" y2="50" stroke="#654321" stroke-width="3" stroke-linecap="round"/>
+        <line x1="35" y1="65" x2="40" y2="50" stroke="#654321" stroke-width="3" stroke-linecap="round"/>
+        <line x1="65" y1="65" x2="60" y2="50" stroke="#654321" stroke-width="3" stroke-linecap="round"/>
+        <line x1="65" y1="65" x2="75" y2="50" stroke="#654321" stroke-width="3" stroke-linecap="round"/>
+        
+        <!-- Leaves clusters -->
+        <circle cx="25" cy="50" r="12" fill="#228B22"/>
+        <circle cx="40" cy="50" r="12" fill="#2E8B57"/>
+        <circle cx="60" cy="50" r="12" fill="#228B22"/>
+        <circle cx="75" cy="50" r="12" fill="#2E8B57"/>
+        <circle cx="30" cy="40" r="10" fill="#32CD32"/>
+        <circle cx="50" cy="35" r="12" fill="#228B22"/>
+        <circle cx="70" cy="40" r="10" fill="#32CD32"/>
+        <circle cx="45" cy="45" r="10" fill="#2E8B57"/>
+        <circle cx="55" cy="45" r="10" fill="#228B22"/>
+      </svg>
+    </div>
+    <div class="tree tree2">
+      <svg width="100" height="150" viewBox="0 0 100 150">
+        <!-- Trunk -->
+        <line x1="50" y1="150" x2="50" y2="85" stroke="#8B4513" stroke-width="7" stroke-linecap="round"/>
+        
+        <!-- Main branches -->
+        <line x1="50" y1="85" x2="30" y2="70" stroke="#654321" stroke-width="4" stroke-linecap="round"/>
+        <line x1="50" y1="85" x2="70" y2="70" stroke="#654321" stroke-width="4" stroke-linecap="round"/>
+        <line x1="30" y1="70" x2="20" y2="55" stroke="#654321" stroke-width="3" stroke-linecap="round"/>
+        <line x1="70" y1="70" x2="80" y2="55" stroke="#654321" stroke-width="3" stroke-linecap="round"/>
+        
+        <!-- Leaves clusters -->
+        <circle cx="20" cy="55" r="13" fill="#228B22"/>
+        <circle cx="35" cy="60" r="11" fill="#2E8B57"/>
+        <circle cx="50" cy="55" r="14" fill="#32CD32"/>
+        <circle cx="65" cy="60" r="11" fill="#228B22"/>
+        <circle cx="80" cy="55" r="13" fill="#2E8B57"/>
+        <circle cx="40" cy="48" r="12" fill="#228B22"/>
+        <circle cx="60" cy="48" r="12" fill="#32CD32"/>
+      </svg>
+    </div>
+    <div class="tree tree3">
+      <svg width="100" height="150" viewBox="0 0 100 150">
+        <!-- Trunk -->
+        <line x1="50" y1="150" x2="50" y2="75" stroke="#8B4513" stroke-width="9" stroke-linecap="round"/>
+        
+        <!-- Main branches -->
+        <line x1="50" y1="75" x2="33" y2="58" stroke="#654321" stroke-width="5" stroke-linecap="round"/>
+        <line x1="50" y1="75" x2="67" y2="58" stroke="#654321" stroke-width="5" stroke-linecap="round"/>
+        <line x1="33" y1="58" x2="22" y2="45" stroke="#654321" stroke-width="3" stroke-linecap="round"/>
+        <line x1="33" y1="58" x2="38" y2="43" stroke="#654321" stroke-width="3" stroke-linecap="round"/>
+        <line x1="67" y1="58" x2="62" y2="43" stroke="#654321" stroke-width="3" stroke-linecap="round"/>
+        <line x1="67" y1="58" x2="78" y2="45" stroke="#654321" stroke-width="3" stroke-linecap="round"/>
+        
+        <!-- Leaves clusters -->
+        <circle cx="22" cy="45" r="11" fill="#2E8B57"/>
+        <circle cx="38" cy="43" r="13" fill="#228B22"/>
+        <circle cx="50" cy="40" r="15" fill="#32CD32"/>
+        <circle cx="62" cy="43" r="13" fill="#228B22"/>
+        <circle cx="78" cy="45" r="11" fill="#2E8B57"/>
+        <circle cx="33" cy="50" r="12" fill="#228B22"/>
+        <circle cx="50" cy="52" r="12" fill="#2E8B57"/>
+        <circle cx="67" cy="50" r="12" fill="#32CD32"/>
+      </svg>
+    </div>
+    <div class="tree tree4">
+      <svg width="100" height="150" viewBox="0 0 100 150">
+        <!-- Trunk -->
+        <line x1="50" y1="150" x2="50" y2="82" stroke="#8B4513" stroke-width="8" stroke-linecap="round"/>
+        
+        <!-- Main branches -->
+        <line x1="50" y1="82" x2="32" y2="68" stroke="#654321" stroke-width="5" stroke-linecap="round"/>
+        <line x1="50" y1="82" x2="68" y2="68" stroke="#654321" stroke-width="5" stroke-linecap="round"/>
+        <line x1="32" y1="68" x2="24" y2="52" stroke="#654321" stroke-width="3" stroke-linecap="round"/>
+        <line x1="68" y1="68" x2="76" y2="52" stroke="#654321" stroke-width="3" stroke-linecap="round"/>
+        <line x1="50" y1="70" x2="50" y2="50" stroke="#654321" stroke-width="4" stroke-linecap="round"/>
+        
+        <!-- Leaves clusters -->
+        <circle cx="24" cy="52" r="12" fill="#228B22"/>
+        <circle cx="36" cy="58" r="13" fill="#2E8B57"/>
+        <circle cx="50" cy="50" r="14" fill="#32CD32"/>
+        <circle cx="64" cy="58" r="13" fill="#228B22"/>
+        <circle cx="76" cy="52" r="12" fill="#2E8B57"/>
+        <circle cx="42" cy="48" r="11" fill="#228B22"/>
+        <circle cx="58" cy="48" r="11" fill="#32CD32"/>
+      </svg>
+    </div>
+
+    <!-- Houses removed - using bg.png as background -->
+
+    <!-- Train tracks -->
+    <div class="tracks-container">
+      <div class="tracks">
+        <div class="rail rail-top"></div>
+        <div class="rail rail-bottom"></div>
+        <div id="sleepers"></div>
+      </div>
+    </div>
+
+    <!-- Train -->
+    <div class="train-container">
+      <!-- Train Engine SVG -->
+      <svg class="train-engine" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+        <!-- Shadow -->
+        <ellipse cx="250" cy="360" rx="180" ry="25" fill="#D0D0D0" opacity="0.5"/>
+        
+        <!-- Smoke puffs -->
+        <ellipse cx="280" cy="60" rx="30" ry="25" fill="#E0E0E0" opacity="0.6"/>
+        <ellipse cx="300" cy="45" rx="25" ry="20" fill="#E0E0E0" opacity="0.5"/>
+        <ellipse cx="320" cy="30" rx="20" ry="15" fill="#E0E0E0" opacity="0.4"/>
+        
+        <!-- Chimney on boiler -->
+        <rect x="335" y="130" width="35" height="55" rx="5" fill="#87CEEB" stroke="#1E3A5F" stroke-width="5"/>
+        <rect x="328" y="125" width="49" height="15" rx="7" fill="#FFD93D" stroke="#1E3A5F" stroke-width="4"/>
+        
+        <!-- Red hat/cap on cabin -->
+        <ellipse cx="210" cy="95" rx="95" ry="30" fill="#E85A5A" stroke="#1E3A5F" stroke-width="5"/>
+        <rect x="180" y="75" width="60" height="25" rx="12" fill="#FFB74D" stroke="#1E3A5F" stroke-width="4"/>
+        
+        <!-- Main cabin body (blue with face) -->
+        <rect x="120" y="110" width="180" height="180" rx="8" fill="#87CEEB" stroke="#1E3A5F" stroke-width="5"/>
+        
+        <!-- Eyes -->
+        <circle cx="170" cy="180" r="28" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="4"/>
+        <circle cx="170" cy="180" r="18" fill="#1E3A5F"/>
+        <circle cx="175" cy="175" r="7" fill="#FFFFFF"/>
+        
+        <circle cx="250" cy="180" r="28" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="4"/>
+        <circle cx="250" cy="180" r="18" fill="#1E3A5F"/>
+        <circle cx="255" cy="175" r="7" fill="#FFFFFF"/>
+        
+        <!-- Cheeks -->
+        <circle cx="140" cy="215" r="18" fill="#FFB74D"/>
+        <circle cx="280" cy="215" r="18" fill="#FFB74D"/>
+        
+        <!-- Smile -->
+        <path d="M 170 230 Q 210 250 250 230" fill="none" stroke="#4A7BA7" stroke-width="5" stroke-linecap="round"/>
+        
+        <!-- Boiler section (striped) -->
+        <rect x="300" y="185" width="140" height="105" rx="15" fill="#E85A5A" stroke="#1E3A5F" stroke-width="5"/>
+        
+        <!-- Yellow stripes on boiler -->
+        <path d="M 315 185 Q 320 240 315 290" fill="#FFD93D" stroke="none"/>
+        <rect x="310" y="190" width="25" height="95" fill="#FFD93D"/>
+        
+        <path d="M 355 185 Q 360 240 355 290" fill="#FFD93D" stroke="none"/>
+        <rect x="350" y="190" width="25" height="95" fill="#FFD93D"/>
+        
+        <path d="M 395 185 Q 400 240 395 290" fill="#FFD93D" stroke="none"/>
+        <rect x="390" y="190" width="25" height="95" fill="#FFD93D"/>
+        
+        <!-- Yellow round end cap -->
+        <path d="M 440 185 Q 465 237 440 290 L 440 185 Z" fill="#FFD93D" stroke="#1E3A5F" stroke-width="5"/>
+        
+        <!-- Red platform base -->
+        <path d="M 100 290 L 460 290 Q 470 310 465 330 L 85 330 Q 80 310 100 290 Z" fill="#E85A5A" stroke="#1E3A5F" stroke-width="5"/>
+        
+        <!-- Yellow stripe on platform -->
+        <path d="M 105 310 L 460 310 L 463 320 L 87 320 Z" fill="#FFB74D"/>
+        
+        <!-- Wheels -->
+        <circle cx="150" cy="350" r="35" fill="#87CEEB" stroke="#1E3A5F" stroke-width="5"/>
+        <circle cx="150" cy="350" r="22" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="4"/>
+        <circle cx="150" cy="350" r="10" fill="#87CEEB"/>
+        
+        <circle cx="240" cy="350" r="35" fill="#87CEEB" stroke="#1E3A5F" stroke-width="5"/>
+        <circle cx="240" cy="350" r="22" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="4"/>
+        <circle cx="240" cy="350" r="10" fill="#87CEEB"/>
+        
+        <circle cx="340" cy="350" r="35" fill="#87CEEB" stroke="#1E3A5F" stroke-width="5"/>
+        <circle cx="340" cy="350" r="22" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="4"/>
+        <circle cx="340" cy="350" r="10" fill="#87CEEB"/>
+        
+        <circle cx="420" cy="350" r="35" fill="#87CEEB" stroke="#1E3A5F" stroke-width="5"/>
+        <circle cx="420" cy="350" r="22" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="4"/>
+        <circle cx="420" cy="350" r="10" fill="#87CEEB"/>
+      </svg>
+
+      <!-- First compartment with letter - Red -->
+      <div class="compartment compartment-red">
+        <div class="compartment-top-cap"></div>
+        <div class="compartment-letter-card">
+          <span class="compartment-letter">A</span>
+        </div>
+        <div class="compartment-wheel wheel-left"></div>
+        <div class="compartment-wheel wheel-right"></div>
+        <div class="compartment-connector"></div>
+      </div>
+
+      <!-- Second compartment with letter - Yellow -->
+      <div class="compartment compartment-yellow compartment-two">
+        <div class="compartment-top-cap"></div>
+        <div class="compartment-letter-card">
+          <span class="compartment-letter">?</span>
+        </div>
+        <div class="compartment-wheel wheel-left"></div>
+        <div class="compartment-wheel wheel-right"></div>
+        <div class="compartment-connector"></div>
+      </div>
+
+      <!-- Third compartment with letter - Green -->
+      <div class="compartment compartment-green compartment-three">
+        <div class="compartment-top-cap"></div>
+        <div class="compartment-letter-card">
+          <span class="compartment-letter">C</span>
+        </div>
+        <div class="compartment-wheel wheel-left"></div>
+        <div class="compartment-wheel wheel-right"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Generate track sleepers
+    const sleepersContainer = document.getElementById('sleepers');
+    const numSleepers = 15;
+    
+    for (let i = 0; i < numSleepers; i++) {
+      const sleeper = document.createElement('div');
+      sleeper.className = 'sleeper';
+      sleeper.style.left = `${(i * 100 / numSleepers)}%`;
+      sleepersContainer.appendChild(sleeper);
+    }
+  </script>
+</body>
+</html>
